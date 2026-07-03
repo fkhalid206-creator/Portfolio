@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found | Khalid Farooq</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .error-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.18), transparent 55%), var(--bg);
+  }
+  .error-code {
+    font-family: var(--font-head);
+    font-size: clamp(4rem, 14vw, 8rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--text), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .error-page h1 { margin: 10px 0 12px; font-size: 1.4rem; }
+  .error-page p { color: var(--text-muted); max-width: 440px; margin-bottom: 28px; }
+</style>
+</head>
+<body>
+  <div class="error-page">
+    <div class="error-code">404</div>
+    <h1>This page took a wrong turn in the warehouse.</h1>
+    <p>The page you're looking for doesn't exist or may have moved. Let's get you back to the main site.</p>
+    <a href="index.html" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
+  </div>
+</body>
+</html>

@@ -38,7 +38,7 @@ python -m http.server 8000
 ## Content
 
 Experience, education, certifications and languages come from Khalid's CV. The inventory accuracy
-figure is the latest stock count result (97.7%). The CV button links to
+figure is the November 2026 stock count result (99.4%). The CV button links to
 `assets/cv/Khalid_Farooq_CV.pdf`.
 
 ## Contact

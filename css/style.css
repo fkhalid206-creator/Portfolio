@@ -803,3 +803,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
 .featured-project > div { flex: 1 1 320px; }
 .featured-project h3 { margin: 6px 0 8px; }
 .featured-project p:last-child { color: var(--text-muted); }
+
+/* ---------- Stock accuracy, count by count ---------- */
+.accuracy-path { padding: 28px; margin-bottom: 40px; }
+.accuracy-path ol { list-style: none; display: grid; gap: 14px; margin-top: 18px; }
+.accuracy-path li { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; color: var(--text-muted); font-size: 0.92rem; }
+.accuracy-path b { color: var(--text); }
+.accuracy-path i { grid-column: 1 / -1; height: 10px; border-radius: 0 4px 4px 0; background: var(--accent); }

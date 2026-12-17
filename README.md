@@ -16,7 +16,7 @@ khalid portfolio/
 │   └── script.js           Loader, theme toggle, nav, counters, particles
 └── assets/
     ├── cv/
-    │   └── Khalid_Farooq_CV.pdf   Downloadable CV (linked from the Hero and Resume sections)
+    │   └── Khalid_Farooq_CV_2026.pdf   Downloadable CV (linked from the Hero and Resume sections)
     ├── images/            Add real photos / dashboard / SAP screenshots here
     └── icons/
         └── favicon.svg
@@ -39,7 +39,7 @@ python -m http.server 8000
 
 Experience, education, certifications and languages come from Khalid's CV. The inventory accuracy
 figure is the November 2026 stock count result (99.4%). The CV button links to
-`assets/cv/Khalid_Farooq_CV.pdf`.
+`assets/cv/Khalid_Farooq_CV_2026.pdf`.
 
 ## Contact
 

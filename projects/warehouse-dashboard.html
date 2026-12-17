@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse KPI Dashboard (demo) | Khalid Farooq</title>
+<meta name="description" content="Interactive warehouse KPI dashboard with demo data: stock value, count accuracy, stock aging, receipts and issues, and an action list.">
+<meta property="og:title" content="Warehouse KPI Dashboard (demo) | Khalid Farooq">
+<meta property="og:description" content="Stock value, count accuracy, aging, receipts and issues, and an action list. Built with demo data.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050912;--panel:#0b1729;--line:rgba(255,255,255,.12);--grid:#1c2b44;--text:#f8fafc;--muted:#a3b1c6;--blue:#3987e5;--green:#199e70;--accent:#38bdf8;--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--text);min-height:100vh;background:radial-gradient(900px 500px at 8% -5%,#12305c 0,transparent 65%),radial-gradient(800px 500px at 100% 10%,#0c3a48 0,transparent 60%),var(--bg)}
+.wrap{max-width:1240px;margin:auto;padding:24px}
+h1,h2{font-family:Poppins,system-ui,sans-serif;line-height:1.25;text-wrap:balance}
+h1{font-size:1.75rem}h2{font-size:1.05rem}
+a{color:var(--accent)}
+.card{background:linear-gradient(160deg,rgba(24,44,76,.72),rgba(11,23,41,.86));border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:20px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.me{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text)}
+.me:hover b{color:var(--accent)}
+.face{width:56px;height:56px;border-radius:50%;overflow:hidden;position:relative;flex:none;border:2px solid var(--accent)}
+.face img{position:absolute;width:184.6%;max-width:none;left:-21%;top:-4%}
+.me small,.sub{color:var(--muted)}.me small{display:block}
+.demo{display:inline-block;background:rgba(251,179,21,.14);border:1px solid rgba(251,179,21,.5);border-radius:8px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-top:8px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+label{font-size:.82rem;color:var(--muted);display:grid;gap:4px}
+select,button{font:inherit;color:var(--text);background:#10203a;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:16px}
+.kpi .n{font:600 1.75rem/1.2 Inter,system-ui,sans-serif;margin:6px 0;white-space:nowrap}
+.kpi p:first-child{color:var(--muted);font-size:.88rem}
+.st{font-size:.82rem;display:flex;gap:7px;align-items:baseline}
+.st i{font-style:normal;width:17px;height:17px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none;align-self:center}
+.good i{background:var(--good);color:#06120a}.warn i{background:var(--warn);color:#1a1200}.bad i{background:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.w7{grid-column:span 7}.w5{grid-column:span 5}.w12{grid-column:span 12}.w6{grid-column:span 6}
+.sub{font-size:.86rem;margin:2px 0 12px}
+.leg{display:flex;gap:16px;font-size:.84rem;color:var(--muted);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle;background:var(--c)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:12px Inter,system-ui,sans-serif;fill:var(--muted)}svg .v{fill:var(--text);font-weight:600}
+.hit{fill:transparent}.hit:hover,.hit:focus{fill:rgba(255,255,255,.05);outline:none}
+#tip{position:fixed;pointer-events:none;background:#16294a;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.84rem;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;z-index:9;max-width:240px;white-space:pre-line}
+.read{margin-bottom:16px}.read ul{padding-left:18px;margin-top:8px;display:grid;gap:4px}
+.thead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--grid)}th{color:var(--muted);font-weight:600}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:.88rem;padding:24px 0}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.w7,.w5,.w6{grid-column:span 12}}
+@media(max-width:520px){.wrap{padding:16px}.kpis{gap:10px}.kpi{padding:14px}.kpi .n{font-size:1.35rem}.kpi:first-child{grid-column:span 2}.filters label{flex:1 1 40%}select{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><h1>Warehouse KPI Dashboard</h1><span class="demo">Demo data. No real company data is used.</span></div>
+  <a class="me" href="../index.html"><span class="face"><img src="../assets/images/mypicture%20.jpeg" alt="Khalid Farooq"></span><span><b>Khalid Farooq</b><small>Warehouse &amp; Inventory Manager</small></span></a>
+</header>
+<div class="filters">
+  <label>Store<select id="fs"></select></label>
+  <label>Category<select id="fc"></select></label>
+  <button id="reset">Clear filters</button>
+</div>
+<section class="kpis" id="kpis" aria-live="polite"></section>
+<section class="card read"><h2>What needs attention</h2><ul id="read"></ul></section>
+<section class="grid">
+  <div class="card w7"><h2>Receipts and issues by month</h2><p class="sub">Value in SAR thousands, last 12 months</p><div class="leg"><span style="--c:var(--blue)">Receipts</span><span style="--c:var(--green)">Issues</span></div><div id="c1"></div></div>
+  <div class="card w5"><h2>Count accuracy by store</h2><p class="sub">Items where counted quantity equals system quantity</p><div id="c2"></div></div>
+  <div class="card w6"><h2>Stock aging</h2><p class="sub">Stock value in SAR thousands, by days since last movement</p><div id="c3"></div></div>
+  <div class="card w6"><h2>Stock value by category</h2><p class="sub">SAR thousands</p><div id="c4"></div></div>
+  <div class="card w12"><div class="thead"><div><h2>Action list</h2><p class="sub" id="tn" style="margin:0"></p></div><label>Show<select id="ft"><option value="low">Below reorder level</option><option value="diff">Count difference</option><option value="dead">No movement for 180+ days</option></select></label></div><div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></div>
+</section>
+<footer>A demo project by Khalid Farooq, built with AI tools. <a href="../index.html#contact">Contact me</a> or see my <a href="https://www.linkedin.com/in/khalid-farooq-301ab398" target="_blank" rel="noopener">LinkedIn</a>.</footer>
+</div>
+<div id="tip" role="status"></div>
+<script>
+/* ---------- Demo data: made by a fixed random seed, so it is the same on every visit ---------- */
+let seed=2026;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+const pick=a=>a[Math.floor(rnd()*a.length)],int=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const STORES=['Store A','Store B','Store C','Store D'],MISS=[.04,.07,.11,.05];
+const PRICE={Electrical:{Cable:9,'LED light':45,'Circuit breaker':85,Contactor:120,Socket:14},Mechanical:{Bearing:60,'V-belt':35,Gasket:12,Valve:180,'Pump seal':140},HVAC:{'Air filter':55,'Fan motor':420,Thermostat:95,'Copper pipe':70},Plumbing:{'PVC pipe':18,Elbow:6,'Water tap':65,'Ball valve':48},Safety:{Helmet:28,'Safety shoes':110,Gloves:8,'Fire extinguisher':150},Consumables:{'Cleaning liquid':16,Paint:75,Lubricant:38,'Adhesive tape':7}};
+const CATS=Object.fromEntries(Object.entries(PRICE).map(([c,o])=>[c,Object.keys(o)]));
+const MONTHS=['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
+const items=Array.from({length:320},(_,i)=>{
+  const s=int(0,3),cat=pick(Object.keys(CATS)),type=pick(CATS[cat]),name=type+' '+pick(['S','M','L','XL'])+'-'+int(10,99),cost=Math.round(PRICE[cat][type]*(.8+rnd()*.5));
+  const k=rnd(),age=k<.55?int(0,30):k<.72?int(31,60):k<.82?int(61,90):k<.92?int(91,180):int(181,400);
+  let q=int(20,160);const base=int(4,28),rec=[],iss=[];
+  for(let m=0;m<12;m++){const gone=age>(11-m)*30+29&&m>11-Math.floor(age/30);
+    const is=gone||(m<11&&rnd()<.35)?0:Math.min(q,Math.round(base*(.6+rnd()*.9)));const need=!gone&&(q-is)<base*2&&rnd()<.82;const re=need?Math.round(base*(2+rnd()*2)):0;q+=re-is;rec.push(re);iss.push(is)}
+  const diff=rnd()<MISS[s]?(rnd()<.7?-1:1)*int(1,6):0;
+  return{code:String(100001+i),name,cat,store:STORES[s],cost,qty:q,count:Math.max(0,q+diff),age,rop:Math.round(base*1.3),rec,iss}});
+/* ---------- Helpers ---------- */
+const $=id=>document.getElementById(id),sum=(a,f)=>a.reduce((t,x)=>t+f(x),0),fmt=n=>Math.round(n).toLocaleString('en-US'),K=n=>fmt(n/1000),money=n=>n>=1e6?'SAR '+(n/1e6).toFixed(2)+'M':'SAR '+(n/1e3).toFixed(0)+'K';
+const val=x=>x.qty*x.cost,acc=a=>a.length?a.filter(x=>x.qty===x.count).length/a.length*100:0;
+const low=x=>x.qty<x.rop&&x.age<=180,dead=x=>x.age>180&&x.qty>0,diff=x=>x.qty!==x.count;
+const opt=(el,all,list)=>el.innerHTML=`<option value="">${all}</option>`+list.map(x=>`<option>${x}</option>`).join('');
+opt($('fs'),'All stores',STORES);opt($('fc'),'All categories',Object.keys(CATS));
+const nice=m=>{if(m<=0)return 1;const p=10**Math.floor(Math.log10(m));return[1,2,2.5,5,10].map(k=>k*p).find(x=>x>=m)};
+const bar=(x,y,w,h)=>{const r=Math.min(4,w);return w<=0?'':`<path d="M${x} ${y}h${w-r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}h${-(w-r)}z" fill="var(--blue)"/>`};
+function bars(rows,max,f,ref,id){const W=Math.max(260,$(id).clientWidth),L=100,R=58,rh=40,H=rows.length*rh+(ref?24:6),w=W-L-R;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="group">`;const top=ref?22:0;
+  rows.forEach((r,i)=>{const y=top+i*rh,bw=r.v/max*w;s+=`<text x="${L-10}" y="${y+24}" text-anchor="end">${r.n}</text>${bar(L,y+10,bw,20)}`});
+  if(ref){const x=L+ref.v/max*w;s+=`<line x1="${x}" x2="${x}" y1="18" y2="${H}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${x}" y="12" text-anchor="middle">${ref.n}</text>`}
+  rows.forEach((r,i)=>{const y=top+i*rh,bx=L+r.v/max*w+(ref?Math.max(8,(ref.v-r.v)/max*w+8):8);s+=`<text class="v" x="${bx}" y="${y+24}">${f(r.v)}</text><rect class="hit" x="0" y="${y}" width="${W}" height="${rh}" tabindex="0" aria-label="${r.t.replace(/\n/g,', ')}" data-t="${r.t}"/>`});
+  return s+'</svg>'}
+function lines(a,b){const W=Math.max(260,$('c1').clientWidth),H=270,step=W<480?2:1,L=46,R=14,T=12,B=28,max=nice(Math.max(...a,...b)),x=i=>L+i*(W-L-R)/11,y=v=>H-B-v/max*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="group">`;
+  for(let i=0;i<=4;i++){const v=max*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v/1000)}</text>`}
+  MONTHS.forEach((m,i)=>(11-i)%step?0:s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`);
+  [[a,'--blue'],[b,'--green']].forEach(([d,c])=>{s+=`<polyline points="${d.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`+d.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(${c})" stroke="var(--panel)" stroke-width="2"/>`).join('')});
+  const g=(W-L-R)/11;MONTHS.forEach((m,i)=>{const t=`Month ${i+1}\nReceipts: SAR ${fmt(a[i])}\nIssues: SAR ${fmt(b[i])}`;s+=`<rect class="hit" x="${x(i)-g/2}" y="${T}" width="${g}" height="${H-T-B}" tabindex="0" aria-label="${t.replace(/\n/g,', ')}" data-t="${t}"/>`});return s+'</svg>'}
+/* ---------- Draw ---------- */
+function draw(){
+  const d=items.filter(x=>(!$('fs').value||x.store===$('fs').value)&&(!$('fc').value||x.cat===$('fc').value));
+  const V=sum(d,val),A=acc(d),lo=d.filter(low),de=d.filter(dead),dv=sum(de,val),df=d.filter(diff);
+  const rec=MONTHS.map((_,m)=>sum(d,x=>x.rec[m]*x.cost)),iss=MONTHS.map((_,m)=>sum(d,x=>x.iss[m]*x.cost)),I=sum(iss,x=>x);
+  let run=V,tot=V;for(let m=11;m>=0;m--){run+=iss[m]-rec[m];tot+=run}const T=I/(tot/13);
+  const dp=V?dv/V*100:0,lp=d.length?lo.length/d.length*100:0,st=(c,t)=>`<p class="st ${c}"><i>${c==='good'?'✓':'!'}</i>${t}</p>`;
+  const tile=(l,n,s)=>`<div class="card kpi"><p>${l}</p><p class="n">${n}</p>${s}</div>`;
+  $('kpis').innerHTML=tile('Stock value',money(V),`<p class="st">${fmt(d.length)} items</p>`)
+   +tile('Count accuracy',A.toFixed(1)+'%',A>=95?st('good','On target (95%)'):A>=90?st('warn','Below 95% target'):st('bad','Far below 95% target'))
+   +tile('Stock turnover',T.toFixed(1)+'x','<p class="st">Last 12 months</p>')
+   +tile('Below reorder level',fmt(lo.length),lp<=5?st('good',lp.toFixed(1)+'% of items'):lp<=15?st('warn',lp.toFixed(1)+'% of items'):st('bad',lp.toFixed(1)+'% of items'))
+   +tile('No movement 180+ days',money(dv),dp<=5?st('good',dp.toFixed(1)+'% of value'):dp<=15?st('warn',dp.toFixed(1)+'% of value'):st('bad',dp.toFixed(1)+'% of value'));
+  const by=STORES.map(s=>({s,a:d.filter(x=>x.store===s)})).filter(x=>x.a.length),worst=[...by].sort((p,q)=>acc(p.a)-acc(q.a))[0],top=[...de].sort((p,q)=>val(q)-val(p))[0],short=sum(df.filter(x=>x.count<x.qty),x=>(x.qty-x.count)*x.cost);
+  $('read').innerHTML=[lo.length?`${lo.length} item${lo.length>1?'s are':' is'} below reorder level. Raise purchase requests first for items with the highest monthly use.`:'No item is below reorder level.',
+   worst&&acc(worst.a)<100?`${worst.s} has the lowest count accuracy (${acc(worst.a).toFixed(1)}%). Recount it first.`:'All counted items match the system.',
+   df.length?`Count shortages are worth SAR ${fmt(short)}. Check open documents before posting any difference.`:'',
+   top?`${money(dv)} of stock has not moved for 180+ days. The largest is ${top.name} (${money(val(top))}).`:'No stock is older than 180 days.'].filter(Boolean).map(x=>`<li>${x}</li>`).join('');
+  $('c1').innerHTML=lines(rec,iss);
+  $('c2').innerHTML=bars(by.map(x=>({n:x.s,v:acc(x.a),t:`${x.s}\nAccuracy: ${acc(x.a).toFixed(1)}%\nTarget: 95%\nItems counted: ${x.a.length}\nWith difference: ${x.a.filter(diff).length}`})),100,v=>v.toFixed(1)+'%',{v:95,n:'Target 95%'},'c2');
+  const ag=[['0–30 days',0,30],['31–60 days',31,60],['61–90 days',61,90],['91–180 days',91,180],['180+ days',181,9999]].map(([n,a,b])=>{const r=d.filter(x=>x.age>=a&&x.age<=b),v=sum(r,val);return{n,v,t:`${n}\nValue: SAR ${fmt(v)}\nItems: ${r.length}`}});
+  $('c3').innerHTML=bars(ag,Math.max(1,...ag.map(x=>x.v)),K,null,'c3');
+  const ct=Object.keys(CATS).map(n=>{const r=d.filter(x=>x.cat===n),v=sum(r,val);return{n,v,c:r.length,t:`${n}\nValue: SAR ${fmt(v)}\nItems: ${r.length}`}}).filter(x=>x.c).sort((p,q)=>q.v-p.v);
+  $('c4').innerHTML=bars(ct,Math.max(1,...ct.map(x=>x.v)),K,null,'c4');
+  const t=$('ft').value,list={low:lo,diff:df,dead:de}[t],use=x=>sum(x.iss,q=>q)/12;
+  const col={low:[['System qty',x=>fmt(x.qty)],['Reorder level',x=>fmt(x.rop)],['Monthly use',x=>use(x).toFixed(1)]],diff:[['System qty',x=>fmt(x.qty)],['Counted qty',x=>fmt(x.count)],['Difference',x=>(x.count>x.qty?'+':'−')+Math.abs(x.count-x.qty)],['Value (SAR)',x=>(x.count>x.qty?'+':'−')+fmt(Math.abs(x.count-x.qty)*x.cost)]],dead:[['System qty',x=>fmt(x.qty)],['Days since movement',x=>x.age],['Value (SAR)',x=>fmt(val(x))]]}[t];
+  const key={low:x=>use(x),diff:x=>Math.abs(x.count-x.qty)*x.cost,dead:val}[t];list.sort((p,q)=>key(q)-key(p));
+  $('tn').textContent=list.length?`Showing ${Math.min(10,list.length)} of ${list.length} items, most important first`:'';
+  $('th').innerHTML='<tr><th>Item code</th><th>Description</th><th>Store</th>'+col.map(c=>`<th class="r">${c[0]}</th>`).join('')+'</tr>';
+  $('tb').innerHTML=list.slice(0,10).map(x=>`<tr><td>${x.code}</td><td>${x.name}</td><td>${x.store}</td>`+col.map(c=>`<td class="r">${c[1](x)}</td>`).join('')+'</tr>').join('')||'<tr><td colspan="7">No items here for these filters.</td></tr>';
+}
+['fs','fc','ft'].forEach(i=>$(i).onchange=draw);$('reset').onclick=()=>{$('fs').value=$('fc').value='';draw()};
+let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(draw,150)});
+const tip=$('tip'),show=(el,x,y)=>{tip.textContent=el.dataset.t;tip.style.opacity=1;const b=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-b.width-8,x+14))+'px';tip.style.top=(y+14+b.height>innerHeight?y-b.height-10:y+14)+'px'};
+document.addEventListener('pointermove',e=>e.target.dataset&&e.target.dataset.t?show(e.target,e.clientX,e.clientY):tip.style.opacity=0);
+document.addEventListener('focusin',e=>{if(e.target.dataset.t){const b=e.target.getBoundingClientRect();show(e.target,b.left+b.width/2,b.top+b.height/2)}});document.addEventListener('focusout',()=>tip.style.opacity=0);
+draw();
+</script>
+</body>
+</html>

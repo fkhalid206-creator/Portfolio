@@ -795,3 +795,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
 .contact-direct p { color: var(--text-muted); margin-bottom: 24px; }
 .contact-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
 .skill-group .tag-row span { font-size: 0.85rem; padding: 7px 14px; }
+
+/* ---------- Profile photo and featured project ---------- */
+.avatar-photo { position: relative; overflow: hidden; }
+.avatar-photo img { position: absolute; width: 184.6%; max-width: none; left: -21%; top: -4%; }
+.featured-project { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px; margin-bottom: 30px; }
+.featured-project > div { flex: 1 1 320px; }
+.featured-project h3 { margin: 6px 0 8px; }
+.featured-project p:last-child { color: var(--text-muted); }

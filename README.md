@@ -13,7 +13,7 @@ khalid portfolio/
 ├── css/
 │   └── style.css          Theme, layout, animations, responsive rules
 ├── js/
-│   └── script.js           Loader, theme toggle, nav, counters, particles, slider, form, etc.
+│   └── script.js           Loader, theme toggle, nav, counters, particles
 └── assets/
     ├── cv/
     │   └── Khalid_Farooq_CV.pdf   Downloadable CV (linked from the Hero and Resume sections)
@@ -35,35 +35,15 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Real data used
+## Content
 
-Experience timeline, hero/achievement stats, education, certifications, and languages are now
-sourced from Khalid's actual CV (`KHALID_FAROOQ_CV_v2 13.05.2026.pdf`) — real employers (Initial
-Saudi Group, Riyadh Airport Company, Tamam Facilities, INMA Utilities, Home Appliances Company),
-real dates, and real figures (15+ years, 99%+ inventory accuracy, 15+ staff led, 8 locations
-managed, 60%+ reporting time reduction). The downloadable CV button links to that actual PDF at
+Experience, education, certifications and languages come from Khalid's CV. The inventory accuracy
+figure is the latest stock count result (97.7%). The CV button links to
 `assets/cv/Khalid_Farooq_CV.pdf`.
 
-## What still needs your input
+## Contact
 
-- **Skill percentages** (`data-level` attributes in `#skills`) are still self-assessed placeholders
-  — the CV lists these skills but not numeric proficiency levels.
-- **Testimonials** (`#testimonials`) are placeholder quotes — replace with real ones (with
-  permission) before publishing.
-- **Power BI "View Project" links** (`#projects`) currently point to `#` — link them to your
-  published reports or case studies.
-- **Gallery** (`#gallery`) is icon-based placeholder tiles, not real images. Drop real photos into
-  `assets/images/` and swap the tile markup for `<img>` tags when ready.
-- **Hero photo**: currently a "KF" monogram placeholder by design. To use a real photo, replace the
-  contents of `.avatar-glass` in `index.html` with `<img src="assets/images/profile.jpg" alt="Khalid Farooq">`.
-- The CV PDF is ~4 MB — consider compressing it if download speed matters.
-
-## Contact form
-
-The form in `#contact` is front-end only — it validates and shows a confirmation message but does
-not send anywhere. To make it functional, wire it to a service like
-[Formspree](https://formspree.io) or [EmailJS](https://www.emailjs.com), or point it at your own
-backend endpoint, then update the `submit` handler in `js/script.js`.
+The contact section uses direct email and WhatsApp buttons.
 
 ## Notes on design choices
 
